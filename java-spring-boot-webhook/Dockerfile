@@ -2,7 +2,7 @@ FROM eclipse-temurin:20-jdk as build
 WORKDIR /src
 COPY ./gradle ./gradle
 COPY ./gradlew .
-RUN ./gradlew --no-daemon
+RUN ./gradlew --version --no-daemon
 COPY . .
 RUN ./gradlew bootJar --no-daemon
 
