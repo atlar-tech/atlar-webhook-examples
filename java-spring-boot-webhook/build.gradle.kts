@@ -1,8 +1,8 @@
 plugins {
 	java
-	id("org.springframework.boot") version "4.1.1"
+	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
-	id("com.diffplug.spotless") version "8.10.1"
+	id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "com.example"
@@ -15,15 +15,15 @@ repositories {
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("commons-codec:commons-codec:1.22.1")
+    implementation("commons-codec:commons-codec:1.23.0")
 }
 
 spotless {
   java {
     importOrder()
     removeUnusedImports()
-    cleanthat()          // has its own section below
-    googleJavaFormat()   // has its own section below
+    cleanthat().version("2.26") // has its own section below
+    googleJavaFormat("2.0.0") // has its own section below
     formatAnnotations()  // fixes formatting of type annotations, see below
   }
 }
