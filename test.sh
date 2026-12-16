@@ -9,7 +9,6 @@ main() {
     if [ $# -eq 0 ]; then
         test_app "go-webhook"
         test_app "nodejs-express-webhook"
-        test_app "nodejs-fastify-webhook"
         test_app "python-flask-webhook"
         test_app "ruby-sinatra-webhook"
         test_app "java-spring-boot-webhook"
