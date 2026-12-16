@@ -14,6 +14,8 @@ on:
       - 'test.sh'
       - '.github/workflows/go-webhook.yaml'
       - 'go-webhook/**'
+permissions:
+  contents: read
 jobs:
   test:
     name: Test
@@ -22,5 +24,7 @@ jobs:
       TERM: xterm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Test
         run: ./test.sh go-webhook
