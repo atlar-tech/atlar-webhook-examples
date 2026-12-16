@@ -1,0 +1,41 @@
+name: test
+on:
+  pull_request:
+    branches:
+      - '*'
+    paths:
+      - 'test.sh'
+      - '.github/workflows/test.yaml'
+      - 'go-webhook/**'
+      - 'java-spring-boot-webhook/**'
+      - 'nodejs-express-webhook/**'
+  push:
+    branches:
+      - 'main'
+    paths:
+      - 'test.sh'
+      - '.github/workflows/test.yaml'
+      - 'go-webhook/**'
+      - 'java-spring-boot-webhook/**'
+      - 'nodejs-express-webhook/**'
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Test ${{ matrix.example }}
+    runs-on: ubuntu-latest
+    env:
+      TERM: xterm
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - go-webhook
+          - java-spring-boot-webhook
+          - nodejs-express-webhook
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test
+        run: ./test.sh ${{ matrix.example }}
