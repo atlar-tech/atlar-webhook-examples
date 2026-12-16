@@ -9,10 +9,6 @@ updates:
     directory: "/nodejs-express-webhook"
     schedule:
       interval: "weekly"
-  - package-ecosystem: "npm"
-    directory: "/nodejs-fastify-webhook"
-    schedule:
-      interval: "weekly"
   - package-ecosystem: "pip"
     directory: "/python-flask-webhook"
     schedule:
