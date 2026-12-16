@@ -27,7 +27,7 @@ test_app() {
         --name "$appname" \
         "$appname" >/dev/null
 
-    sleep 3
+    wait_for_app
 
     data1='{"hello":"\u003eworld"}'
     ts1='2022-10-11T10:13:14.000000015Z'
@@ -105,13 +105,24 @@ test_app() {
     fi
 }
 
+wait_for_app() {
+    local attempts=30
+    for _ in $(seq 1 "$attempts"); do
+        if curl --silent -o /dev/null "http://127.0.0.1:$PORT/"; then
+            return 0
+        fi
+        sleep 1
+    done
+    echo_err_red "  App did not accept connections after $attempts seconds"
+}
+
 curl_expect() {
     local test_description=$1
     local expected_status=$2
     shift
     shift
     res=$(curl --silent -o /dev/null --write-out "%{http_code}" \
-        "http://localhost:$PORT/" "$@")
+        "http://127.0.0.1:$PORT/" "$@")
     if [ "$res" == "$expected_status" ]; then
         echo_err_green "  Passed: $test_description"
         return 0
