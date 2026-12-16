@@ -1,23 +1,9 @@
 name: test
 on:
   pull_request:
-    branches:
-      - '*'
-    paths:
-      - 'test.sh'
-      - '.github/workflows/test.yaml'
-      - 'go-webhook/**'
-      - 'java-spring-boot-webhook/**'
-      - 'nodejs-express-webhook/**'
   push:
     branches:
       - 'main'
-    paths:
-      - 'test.sh'
-      - '.github/workflows/test.yaml'
-      - 'go-webhook/**'
-      - 'java-spring-boot-webhook/**'
-      - 'nodejs-express-webhook/**'
 permissions:
   contents: read
 jobs:
