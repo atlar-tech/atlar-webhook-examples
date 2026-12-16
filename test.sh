@@ -18,8 +18,8 @@ main() {
 test_app() {
     local appname=$1
     echo "Testing $appname"
-    docker build -q -t "$appname" "$appname" >/dev/null
-    docker run -d \
+    podman build -q -t "$appname" "$appname" >/dev/null
+    podman run -d \
         -p "${PORT}:${PORT}" \
         -e "PORT" \
         -e "WEBHOOK_B64KEY" \
@@ -97,9 +97,9 @@ test_app() {
     echo ""
 
     if $failure; then
-        docker logs "$appname"
+        podman logs "$appname"
     fi
-    docker rm --force "$appname" &>/dev/null
+    podman rm --force "$appname" &>/dev/null
     if $failure; then
         exit 1
     fi
